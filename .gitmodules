@@ -1,0 +1,13 @@
+[submodule "Sample"]
+	path = Sample
+	url = https://github.com/metriquee/metriquee-sample.git
+	branch = main
+[submodule "SelfHosted"]
+	path = SelfHosted
+	url = https://github.com/metriquee/metriquee-self-hosted.git
+[submodule "Site"]
+	path = Site
+	url = https://github.com/metriquee/metriquee-site.git
+[submodule "Packages/metriquee-netcore"]
+	path = Packages/metriquee-netcore
+	url = https://github.com/metriquee/metriquee-netcore.git

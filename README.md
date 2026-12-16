@@ -3,7 +3,7 @@
 Self-hosted application telemetry: requests, exceptions, logs, metrics, health and traces from your
 apps, stored and explored on your own infrastructure.
 
-This repository ties the Metriquee repositories together and keeps the design files. The code lives in
+This repository ties the Metriquee repositories together and keeps the design system. The code lives in
 the submodules:
 
 | Folder | Repository | What it is | License |
@@ -12,7 +12,7 @@ the submodules:
 | `Packages/metriquee-netcore/` | [metriquee-netcore](https://github.com/metriquee/metriquee-netcore) | The ASP.NET Core SDK (`Metriquee.NetCore` on NuGet) | Apache-2.0 |
 | `Sample/` | [metriquee-sample](https://github.com/metriquee/metriquee-sample) | A .NET 10 sample API that uses the SDK, for trying and testing the stack | |
 | `Site/` | [metriquee-site](https://github.com/metriquee/metriquee-site) | The old marketing site (to be replaced) | |
-| `Mockup/` | this repository | [Design system](Mockup/DESIGN.md) and HTML mockups | |
+| `DESIGN.md` | this repository | [Design system](DESIGN.md) of the dashboard and the new site | |
 
 ## Clone
 

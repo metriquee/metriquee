@@ -1,575 +1,217 @@
----
-version: alpha
-name: HashiCorp-design-analysis
-description: "An enterprise-infrastructure marketing canvas built around a near-black ground (#000000) and a system of per-product accent colors — Terraform purple, Vault yellow, Consul pink, Waypoint cyan, Vagrant blue — that act as identity tokens rather than decorative palette. Display type is hashicorpSans set in 600/700 with tight 1.17–1.21 line-heights; body type runs the same family at 500 weight with relaxed 1.50–1.71 line-heights. Cards live as charcoal surfaces with 1px translucent gray borders; product showcase cards lift into per-product chromatic gradients. The system reads as confident, technical, and intentionally multi-product — every section quietly signals which HashiCorp tool it represents."
+# Metriquee design system
 
-colors:
-  primary: "#000000"
-  on-primary: "#ffffff"
-  accent-blue: "#2b89ff"
-  ink: "#ffffff"
-  ink-muted: "#b2b6bd"
-  ink-subtle: "#656a76"
-  canvas: "#000000"
-  surface-1: "#15181e"
-  surface-2: "#1f232b"
-  surface-3: "#3b3d45"
-  hairline: "#3b3d45"
-  hairline-soft: "#252830"
-  inverse-canvas: "#ffffff"
-  inverse-ink: "#000000"
-  product-terraform: "#7b42bc"
-  product-terraform-bright: "#911ced"
-  product-vault: "#ffcf25"
-  product-consul: "#e62b1e"
-  product-waypoint: "#14c6cb"
-  product-waypoint-deep: "#12b6bb"
-  product-vagrant: "#1868f2"
-  product-nomad: "#00ca8e"
-  product-boundary: "#f24c53"
-  amber-100: "#fbeabf"
-  amber-200: "#bb5a00"
-  blue-7: "#101a59"
-  semantic-success: "#00ca8e"
-  semantic-warning: "#ffcf25"
-  semantic-error: "#e62b1e"
-  semantic-visited: "#a737ff"
+The visual language of the Metriquee dashboard, written down so the dashboard, the README banner and
+the new marketing site look like one product. It documents **what the dashboard ships today**: every
+value below is taken from `metriquee-self-hosted/front/src/index.css` (the CSS variables of plan item
+4.3) and the component CSS modules. When this file and the code disagree, the code wins and this file
+is fixed.
 
-typography:
-  display-xl:
-    fontFamily: hashicorpSans
-    fontSize: 80px
-    fontWeight: 700
-    lineHeight: 1.17
-    letterSpacing: -2.5px
-  display-lg:
-    fontFamily: hashicorpSans
-    fontSize: 56px
-    fontWeight: 700
-    lineHeight: 1.18
-    letterSpacing: -1.6px
-  display-md:
-    fontFamily: hashicorpSans
-    fontSize: 40px
-    fontWeight: 600
-    lineHeight: 1.19
-    letterSpacing: -1.0px
-  headline:
-    fontFamily: hashicorpSans
-    fontSize: 28px
-    fontWeight: 600
-    lineHeight: 1.21
-    letterSpacing: -0.6px
-  card-title:
-    fontFamily: hashicorpSans
-    fontSize: 22px
-    fontWeight: 600
-    lineHeight: 1.18
-    letterSpacing: -0.4px
-  subhead:
-    fontFamily: hashicorpSans
-    fontSize: 20px
-    fontWeight: 600
-    lineHeight: 1.35
-    letterSpacing: -0.2px
-  body-lg:
-    fontFamily: hashicorpSans
-    fontSize: 18px
-    fontWeight: 500
-    lineHeight: 1.69
-    letterSpacing: 0
-  body:
-    fontFamily: hashicorpSans
-    fontSize: 16px
-    fontWeight: 500
-    lineHeight: 1.50
-    letterSpacing: 0
-  body-sm:
-    fontFamily: hashicorpSans
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 1.71
-    letterSpacing: 0
-  caption:
-    fontFamily: hashicorpSans
-    fontSize: 13px
-    fontWeight: 500
-    lineHeight: 1.38
-    letterSpacing: 0.2px
-  button:
-    fontFamily: hashicorpSans
-    fontSize: 14px
-    fontWeight: 600
-    lineHeight: 1.29
-    letterSpacing: 0
-  eyebrow:
-    fontFamily: hashicorpSans
-    fontSize: 12px
-    fontWeight: 600
-    lineHeight: 1.23
-    letterSpacing: 0.6px
+- Source of truth: [`front/src/index.css`](https://github.com/metriquee/metriquee-self-hosted/blob/main/front/src/index.css)
+  (tokens, base, primitives), `front/src/fonts.css` (font files), `front/src/**/*.module.css` (components).
+- New code uses the tokens, never raw hex values or pixel sizes off the scales.
+- Open questions about where some values came from are listed at the end
+  ([Brand provenance](#brand-provenance-open-questions)).
 
-rounded:
-  xs: 4px
-  sm: 6px
-  md: 8px
-  lg: 12px
-  xl: 16px
-  xxl: 24px
-  pill: 9999px
-  full: 9999px
+## Principles
 
-spacing:
-  hair: 1px
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  xxl: 48px
-  section: 96px
+1. **Data first, chrome quiet.** A telemetry tool is read for hours. Surfaces are white (or near-black)
+   and flat, borders are hairlines, colour is spent on status and on the one primary action.
+2. **Colour means something.** Green, amber, red and blue are reserved for status (ok, warning, error,
+   info). Nothing decorative uses them.
+3. **Dense but calm.** The base text size is 14 px, the small end of the scale, so tables and panels
+   hold a lot; generous radii (16 px cards, pill buttons) keep it from feeling cramped.
+4. **Accessible by default.** WCAG 2.2 AA: text colours keep 4.5:1, focus is always visible, every
+   control is keyboard-reachable and named, motion respects `prefers-reduced-motion`.
+5. **Light and dark are equals.** Light is the default; dark is a full theme (`[data-theme="dark"]` on
+   `<html>`), not an inversion filter.
 
-components:
-  button-primary:
-    backgroundColor: "{colors.inverse-canvas}"
-    textColor: "{colors.inverse-ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 10px 18px
-  button-primary-pressed:
-    backgroundColor: "{colors.inverse-canvas}"
-    textColor: "{colors.inverse-ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-  button-secondary:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 10px 18px
-  button-tertiary:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 10px 18px
-  button-product-terraform:
-    backgroundColor: "{colors.product-terraform}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 10px 18px
-  button-product-vault:
-    backgroundColor: "{colors.product-vault}"
-    textColor: "{colors.inverse-ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 10px 18px
-  button-product-waypoint:
-    backgroundColor: "{colors.product-waypoint}"
-    textColor: "{colors.inverse-ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: 10px 18px
-  product-card:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  product-card-terraform:
-    backgroundColor: "{colors.product-terraform}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  product-card-vault:
-    backgroundColor: "{colors.product-vault}"
-    textColor: "{colors.inverse-ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  product-card-waypoint:
-    backgroundColor: "{colors.product-waypoint}"
-    textColor: "{colors.inverse-ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  feature-card:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  pricing-card:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 32px
-  pricing-card-featured:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: 32px
-  resource-card:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.lg}"
-    padding: 16px
-  text-input:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.md}"
-    padding: 10px 14px
-  text-input-focused:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.md}"
-    padding: 10px 14px
-  product-pill:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.pill}"
-    padding: 4px 10px
-  top-nav:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.xs}"
-    height: 64px
-  comparison-row:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.xs}"
-  cta-banner:
-    backgroundColor: "{colors.surface-1}"
-    textColor: "{colors.ink}"
-    typography: "{typography.subhead}"
-    rounded: "{rounded.xxl}"
-    padding: 48px
-  footer:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.xs}"
-    padding: 64px 32px
----
+## Colour
 
-## Overview
+### Semantic tokens (use these)
 
-HashiCorp's marketing canvas is a near-black ground that serves a multi-product portfolio without ever feeling generic. The dominant surface is `{colors.canvas}` (pure black) layered with `{colors.surface-1}` charcoal cards and 1px translucent gray hairlines. The chrome is monochrome — white pill-rounded buttons (`{components.button-primary}`), white type, gray secondary type — but the system is held together by a **palette of per-product accent colors** that signal which HashiCorp tool a given section belongs to: Terraform purple, Vault yellow, Consul red, Waypoint cyan, Vagrant blue, Nomad green, Boundary coral.
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#ffffff` | `#0a1317` | Page background |
+| `--surface` | `#ffffff` | `#131c21` | Cards, panels, drawers |
+| `--surface-2` | `#f1f4f7` | `#1b262c` | Table headers, inputs, hover rows, skeletons |
+| `--surface-3` | `#e8edf2` | `#243138` | Pressed and selected fills, skeleton shimmer |
+| `--border` | `#dee3e9` | `#1f2b32` | Hairlines, card borders, chart grid |
+| `--border-2` | `#ced0d4` | `#2d3b44` | Stronger borders: buttons, inputs, scrollbar thumb |
+| `--text` | `#0a1317` | `#f5f8fa` | Primary text |
+| `--text-2` | `#4b4c4f` | `#aab5be` | Secondary text, labels |
+| `--text-3` | `#5d6c7b` | `#8fa0ad` | Captions, axis labels, placeholders |
+| `--accent` | `#0064e0` | `#2b82f0` | Primary action, links, selection |
+| `--accent-2` | `#0457cb` | `#6cb2ff` | Hover of the accent, search highlights |
+| `--accent-soft` | `rgba(0,145,255,.15)` | `rgba(43,130,240,.18)` | Selected backgrounds |
 
-Display type is **hashicorpSans** at weights 600/700 with tight line-heights (1.17–1.21); body type is the same family at 500 weight with deliberately relaxed line-heights (1.50–1.71) — the contrast feels editorial, not enterprise-templated. CTAs use small `{rounded.md}` 8px corners rather than pills, which keeps the system reading as developer-facing rather than consumer-y.
+### Status
 
-The signature device is the **product-card** family — each HashiCorp product gets its own colored card variant on the home and infrastructure pages, lifting Terraform into a violet ground, Vault into yellow, Waypoint into cyan. These aren't decorative gradients — they're identity surfaces. A reader scrolling the page can tell which product a section is about from the corner of their eye.
+Each status has a **fill** (icons, chart series, dots, bars), a **soft** background (badges, banners)
+and a **text** shade that keeps 4.5:1 on the canvas and on its soft fill. Small text always uses the
+`-text` token; the fill is too pale for it on white.
 
-**Key Characteristics:**
-- Black-canvas marketing system: `{colors.canvas}` is the surface for hero, body, pricing, comparison tables, and footer alike.
-- **Per-product color identity**: Terraform `{colors.product-terraform}`, Vault `{colors.product-vault}`, Waypoint `{colors.product-waypoint}`, Vagrant `{colors.product-vagrant}`, Consul `{colors.product-consul}`, Nomad `{colors.product-nomad}`, Boundary `{colors.product-boundary}` — each with its own button + card variant.
-- Display headlines run hashicorpSans 600/700 with line-height 1.17–1.21 (tight); body runs the same family at 500 with 1.50–1.71 (relaxed) — the proportional gap is the brand's voice.
-- CTA shape is `{rounded.md}` 8px — not a pill — keeping the system reading as developer-tool rather than consumer-app.
-- Charcoal surface lift (canvas → surface-1 → surface-2) instead of shadow-driven elevation.
-- 1px translucent gray hairlines (`rgba(178,182,189,0.1)`) define cards and dividers — the borders are felt more than seen.
-- Eyebrow typography (12–13px, 600 weight, 0.6px positive tracking, uppercase) marks every section as a category label.
+| Status | Fill (light / dark) | Soft (light / dark) | Text (light / dark) |
+|---|---|---|---|
+| ok | `#31a24c` / `#42c463` | `rgba(49,162,76,.12)` / `rgba(66,196,99,.15)` | `#1e7b35` / same as fill |
+| info | `#1876f2` / `#4a95f5` | `rgba(24,118,242,.10)` / `rgba(74,149,245,.15)` | `#1460c8` / same as fill |
+| warn | `#f7b928` / `#ffcb4d` | `rgba(247,185,40,.18)` / `rgba(255,203,77,.16)` | `#8a5a00` / same as fill |
+| err | `#e41e3f` / `#ff5c78` | `rgba(228,30,63,.10)` / `rgba(255,92,120,.15)` | `#c4122f` / same as fill |
 
-## Colors
+Tokens: `--ok`, `--ok-soft`, `--ok-text`, and the same for `info`, `warn`, `err`.
 
-> Source pages: hashicorp.com/en (home), /en/infrastructure-cloud, /en/products/terraform, /en/pricing, /en/resources?contentType=PDF.
+Charts take their colours from these tokens at runtime (`cssVar()` in `lib/format.ts`): grid lines
+`--border`, axis text `--text-3`, series by meaning (errors `--err-text`, warnings `--warn-text`,
+requests `--info-text`, success `--ok-text`, the selected series `--accent-2`). There is no separate
+categorical chart palette.
 
-### Brand & Accent
-- **Black** ({colors.primary}): The system primary surface. Canvas, footer, comparison tables, hero — all black.
-- **White** ({colors.on-primary}): Inverse text on black; canvas of `button-primary`.
-- **Accent Blue** ({colors.accent-blue}): Hyperlinks across the marketing surface.
-- **Visited Purple** ({colors.semantic-visited}): Visited-link state.
+### Base palette (`--mq-*`)
 
-### Surface
-- **Canvas** ({colors.canvas}): Default page background.
-- **Surface 1** ({colors.surface-1}): Charcoal one step above canvas — feature cards, pricing cards, resource tiles.
-- **Surface 2** ({colors.surface-2}): Two steps above — featured pricing card, secondary buttons, hovered product chrome.
-- **Surface 3** ({colors.surface-3}): Three steps above — small chips, badges, sub-nav backgrounds.
-- **Hairline** ({colors.hairline}): 1px borders on cards and dividers.
-- **Hairline Soft** ({colors.hairline-soft}): Subtler dividers — comparison-table rows.
-- **Inverse Canvas** ({colors.inverse-canvas}): Pure white — used as the surface of `button-primary` only.
+The semantic tokens are views onto a raw palette, also exposed for new code:
 
-### Text
-- **Ink** ({colors.ink}): All headline and emphasized body type — pure white.
-- **Ink Muted** ({colors.ink-muted}): Secondary type at #b2b6bd — meta info, footer columns.
-- **Ink Subtle** ({colors.ink-subtle}): Tertiary type at #656a76 — form helper text, timestamps, footnotes.
-
-### Per-Product Identity (signature)
-HashiCorp's marketing isn't held together by a single accent color — it's held together by a system of product-specific accents, each used to mark which tool a section represents.
-
-- **Terraform Purple** ({colors.product-terraform}): Terraform sections, terraform CTAs, the violet 3D cube on the home hero.
-- **Terraform Bright** ({colors.product-terraform-bright}): Saturated highlight — link emphasis on Terraform pages.
-- **Vault Yellow** ({colors.product-vault}): Vault sections and CTAs.
-- **Consul Red** ({colors.product-consul}): Consul sections.
-- **Waypoint Cyan** ({colors.product-waypoint}): Waypoint sections, deep variant `{colors.product-waypoint-deep}` for hover/active.
-- **Vagrant Blue** ({colors.product-vagrant}): Vagrant sections.
-- **Nomad Green** ({colors.product-nomad}): Nomad sections.
-- **Boundary Coral** ({colors.product-boundary}): Boundary sections.
-
-### Semantic
-- **Success** ({colors.semantic-success}): Positive states (also reused as Nomad green).
-- **Warning** ({colors.semantic-warning}): Warning states (also Vault yellow).
-- **Error** ({colors.semantic-error}): Error states (also Consul red).
-- **Amber 100** ({colors.amber-100}): Soft warm highlight — extracted but used sparingly.
-- **Amber 200** ({colors.amber-200}): Saturated amber for caution badges.
-- **Blue 7** ({colors.blue-7}): Deep navy used in unified-core gradients.
+| Token | Light | Dark |
+|---|---|---|
+| `--mq-primary` / `-deep` / `-soft` | `#0064e0` / `#0457cb` / `#0091ff` | `#2b82f0` / `#0064e0` / `#6cb2ff` |
+| `--mq-on-primary` | `#ffffff` | `#ffffff` |
+| `--mq-ink-button` / `--mq-on-ink-button` | `#000000` / `#ffffff` | `#ffffff` / `#0a1317` |
+| `--mq-fb-blue` (focus ring) | `#1876f2` | `#4a95f5` |
+| `--mq-canvas` | `#ffffff` | `#0a1317` |
+| `--mq-surface-soft` | `#f1f4f7` | `#1b262c` |
+| `--mq-ink-deep` / `--mq-ink` | `#0a1317` / `#1c1e21` | `#f5f8fa` / `#e4e9ee` |
+| `--mq-charcoal` / `--mq-slate` / `--mq-steel` / `--mq-stone` | `#444950` / `#4b4c4f` / `#5d6c7b` / `#8595a4` | `#c2cbd3` / `#aab5be` / `#8fa0ad` / `#6d7f8d` |
+| `--mq-hairline` / `--mq-hairline-soft` | `#ced0d4` / `#dee3e9` | `rgba(222,227,233,.22)` / `rgba(222,227,233,.12)` |
+| `--mq-disabled-text` | `#bcc0c4` | `#55646f` |
 
 ## Typography
 
-### Font Family
-
-- **hashicorpSans** — HashiCorp's proprietary marketing typeface. Geometric, clean, slightly humanist. Fallback stack `__hashicorpSans_Fallback_96f0ca` (system font), then `-apple-system, BlinkMacSystemFont, Segoe UI, helvetica, arial`.
-
-The same family carries display, body, button, and caption — no separate display + body pairing. Hierarchy is carried by weight (500 body / 600 emphasis / 700 display) and by a deliberate line-height contrast (tight on display, relaxed on body).
-
-### Hierarchy
-
-| Token | Size | Weight | Line Height | Letter Spacing | Use |
-|---|---|---|---|---|---|
-| `{typography.display-xl}` | 80px | 700 | 1.17 | -2.5px | Largest hero headline |
-| `{typography.display-lg}` | 56px | 700 | 1.18 | -1.6px | Section opener headlines |
-| `{typography.display-md}` | 40px | 600 | 1.19 | -1.0px | Sub-section headlines |
-| `{typography.headline}` | 28px | 600 | 1.21 | -0.6px | Pricing tier titles, CTA banner heading |
-| `{typography.card-title}` | 22px | 600 | 1.18 | -0.4px | Feature card title |
-| `{typography.subhead}` | 20px | 600 | 1.35 | -0.2px | Long-form intro paragraphs |
-| `{typography.body-lg}` | 18px | 500 | 1.69 | 0 | Hero subhead, lead body |
-| `{typography.body}` | 16px | 500 | 1.50 | 0 | Default body |
-| `{typography.body-sm}` | 14px | 500 | 1.71 | 0 | Card body, footer columns |
-| `{typography.caption}` | 13px | 500 | 1.38 | 0.2px | Meta, comparison cell labels |
-| `{typography.button}` | 14px | 600 | 1.29 | 0 | Pill / square CTA buttons |
-| `{typography.eyebrow}` | 12px | 600 | 1.23 | 0.6px | Uppercase section eyebrows |
-
-### Principles
-
-- **Tight on display, relaxed on body.** Display sits at line-height 1.17–1.21; body lifts to 1.50–1.71. The size + line-height contrast carries hierarchy.
-- **Weight hierarchy is small.** 500 body / 600 emphasis / 700 display. No light / black extremes — the brand reads as engineered.
-- **Eyebrow positive-tracked uppercase 12px is the section header.** Every meaningful section has one above the headline.
-- **No mono.** Despite being a developer-tools brand, the marketing surface uses no monospace face — code voice is reserved for in-product surfaces.
-
-### Note on Font Substitutes
-
-If implementing without hashicorpSans, suitable open-source substitutes include **Inter** (closest geometric character set), **Geist Sans**, or **IBM Plex Sans**. Inter at weights 500 / 600 / 700 closely approximates hashicorpSans's proportions; expect to manually adjust line-heights down by ~0.02 to match.
-
-## Layout
-
-### Spacing System
-
-- **Base unit**: 8px (the primary increments are 4 / 8 / 12 / 16 / 24 / 32 / 48).
-- **Tokens (front matter)**: `{spacing.hair}` 1px · `{spacing.xxs}` 4px · `{spacing.xs}` 8px · `{spacing.sm}` 12px · `{spacing.md}` 16px · `{spacing.lg}` 24px · `{spacing.xl}` 32px · `{spacing.xxl}` 48px · `{spacing.section}` 96px.
-- Card interior padding: `{spacing.lg}` 24px on product cards; `{spacing.xl}` 32px on pricing cards; `{spacing.xxl}` 48px on CTA banners.
-- Button padding: 10px vertical · 18px horizontal on `{components.button-primary}`.
-- Universal rhythm constant: `{spacing.section}` (96px) vertical gap between major sections.
-
-### Grid & Container
-
-- Max content width sits around 1280px with side gutters scaling from `{spacing.xxl}` on desktop down to `{spacing.lg}` on mobile.
-- Product card grids are 3-up on desktop, 2-up at tablet, 1-up on mobile.
-- Pricing tier grid is 3-up across desktop; comparison table beneath uses fixed-width left column.
-- Resource directory (PDF library) uses 4-up dense thumbnail grid.
-
-### Whitespace Philosophy
-
-The dark canvas IS the whitespace. Sections separate by surface lift (canvas → surface-1) rather than by gaps in white. Within a section, generous `{spacing.xl}` 32px gaps separate cards; `{spacing.lg}` 24px separates rows.
-
-## Elevation & Depth
-
-| Level | Treatment | Use |
+| Role | Family | Shipped files |
 |---|---|---|
-| 0 (flat) | No shadow, no border | Canvas-mounted display type, hero, footer |
-| 1 (charcoal lift) | `{colors.surface-1}` background + 1px `rgba(178,182,189,0.1)` border | Default cards, resource tiles, pricing cards |
-| 2 (surface-2 lift) | `{colors.surface-2}` background + 1px `{colors.hairline}` border | Featured pricing card, hovered cards, sub-nav |
-| 3 (product chromatic) | Per-product accent color background — Terraform purple, Vault yellow, Waypoint cyan | Product showcase cards |
+| Sans (everything) | `--font-sans`: `"Optimistic VF", "Montserrat", Helvetica, Arial, "Noto Sans", system-ui, sans-serif` | Montserrat (latin, latin-ext), self-hosted in `public/fonts/` |
+| Mono (ids, paths, code, numbers in tables) | `--font-mono`: `"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | IBM Plex Mono 400, 600 |
 
-The product chromatic level isn't a "modal lift" — it's an identity device. A Terraform card sits at the same z-plane as a feature-card; the difference is meaning, not depth.
+Montserrat is what renders: the first name in `--font-sans` is not shipped (see
+[Brand provenance](#brand-provenance-open-questions)). Fonts are self-hosted, never loaded from a CDN
+(the dashboard's Content Security Policy allows only its own origin). Headings set
+`font-feature-settings: "ss01", "ss02"` (`--ff-heading`), which has no effect with Montserrat.
 
-### Decorative Depth
+| Token | Size | Line height | Use |
+|---|---|---|---|
+| `--fs-h1` | 36 px | 1.28 | Not used in the app (marketing) |
+| `--fs-h2` | 28 px | 1.21 | Page title (`h1` in the app, weight 500) |
+| `--fs-h3` | 24 px | 1.25 | Big numbers, empty states |
+| `--fs-subtitle` | 18 px | 1.44 | Section titles, drawer titles |
+| `--fs-body` | 16 px | 1.5 | Forms and longer text |
+| `--fs-sm` | **14 px** | 1.43 | **Base text of the app** (`body`), tables |
+| `--fs-caption` | 12 px | 1.33 | Captions, badges, axis labels |
 
-- **3D product visuals** — isometric purple cubes (Terraform), translucent yellow safes (Vault), and similar product-tinted illustrations sit in the right column of hero sections.
-- **1px translucent gray hairlines** are the dominant edge — borders are visible without competing.
-- **No drop shadows on dark.** Cards lift via surface change, never shadow.
+Weights: `--fw-light` 300, `--fw-regular` 400, `--fw-medium` 500, `--fw-bold` 700 (buttons and links
+are bold). Letter spacing: `--ls-body` −0.16 px, `--ls-sm` −0.14 px; headings 0.
 
-## Shapes
+## Spacing
 
-### Border Radius Scale
+A 4 px based scale; page and card padding come from it.
 
-| Token | Value | Use |
+| Token | Value | Token | Value |
+|---|---|---|---|
+| `--sp-xxs` | 4 px | `--sp-lg` | 20 px |
+| `--sp-xs` | 8 px | `--sp-xl` | 24 px |
+| `--sp-sm` | 10 px | `--sp-xxl` | 32 px |
+| `--sp-md` | 12 px | `--sp-xxxl` | 40 px |
+| `--sp-base` | 16 px | | |
+
+Page margins: `--page-pad-x`, 22 px, 14 px on phones. Pages use `18px var(--page-pad-x) 40px`.
+
+## Shape and elevation
+
+| Radius token | Value | Use |
 |---|---|---|
-| `{rounded.xs}` | 4px | Small chips / badges |
-| `{rounded.sm}` | 6px | Inline tag |
-| `{rounded.md}` | 8px | All CTA buttons, form inputs, list items |
-| `{rounded.lg}` | 12px | Feature cards, product cards, pricing cards |
-| `{rounded.xl}` | 16px | Large illustrative tiles |
-| `{rounded.xxl}` | 24px | CTA banner panels |
-| `{rounded.pill}` | 9999px | Eyebrow-style product pills (small chips) |
-| `{rounded.full}` | 9999px | Avatar circles (rare on marketing) |
+| `--r-xs` | 2 px | Small bars and markers |
+| `--r-sm` | 4 px | Small chips, inline code |
+| `--r-md` | 6 px | Tooltips, skeletons, scrollbar thumb |
+| `--r-lg` | 8 px | Inputs, blocks inside panels (headers, bodies) |
+| `--r-xl` | **16 px** | **Cards and tiles** (the standard) |
+| `--r-xxl` / `--r-xxxl` | 24 / 32 px | Defined, not used yet |
+| `--r-full` | 100 px | **Every button** (pill) |
+| `--r-circle` | 9999 px | Dots, avatars |
 
-### Photography & Illustration Geometry
+The dashboard is mostly flat: a card is a surface with a 1 px `--border`, no shadow.
 
-- Product 3D illustrations use full-bleed within their container — no rounded inner mask.
-- Logo chips in the customer marquee sit on `{rounded.sm}` 6px tiles with 1px hairline.
-- Resource thumbnails use `{rounded.lg}` 12px corners.
+| Elevation | Value | Use |
+|---|---|---|
+| `--elev-1` | `rgba(0,0,0,.2) 1px 1px 0 0` | Defined, not used yet |
+| `--elev-2` | `rgba(20,22,26,.3) 0 1px 4px 0` | Chart tooltips |
+| `--shadow` | `rgba(20,22,26,.24) 0 8px 28px 0` (dark: `rgba(0,0,0,.55)`) | Dialogs, the mobile sidebar, top bar menus |
 
 ## Components
 
-### Buttons
+- **Card** (`.card`): `--surface`, 1 px `--border`, radius `--r-xl`.
+- **Button** (`.btn`): pill (`--r-full`), bold, `8px 18px`, 2 px `--border-2` outline on a transparent
+  ground; hover darkens the border to `--text`. Squared buttons are not used.
+- **Primary button** (`.btn-primary`): `--accent` fill, white text; hover `--accent-2`, pressed
+  `--mq-primary-deep`, disabled `--mq-disabled-text`. One per view.
+- **Ghost button** (`.btn-ghost`): accent-coloured bold text, no border or padding; for inline actions.
+- **Inputs**: `--surface` ground, 1 px `--border-2` border, radius `--r-lg`; on focus the border
+  becomes 2 px `--mq-fb-blue` (the border is the focus signal, no outline). Checkboxes and radios use `accent-color: var(--accent)`.
+- **Status badge**: `--{status}-soft` background, `--{status}-text` text, caption size.
+- **Skeleton** (`.mq-skel`): `--surface-2` → `--surface-3` shimmer, 1.3 s.
+- **Dialog**: one native `<dialog>` with a focus trap and Esc to close, `--shadow`, radius `--r-xl`.
+  The drawer variant (request details) fills the height on the right, without radius, and slides
+  in (`mq-slidein`, 28 px, 0.18 s).
+- **Search highlight** (`.mq-hl`): `--accent-2`, weight 600. A class, not an inline style (the CSP forbids
+  inline style attributes).
 
-**`button-primary`** — White rounded-rect CTA. Used as primary CTA on all pages.
-- Background `{colors.inverse-canvas}`, text `{colors.inverse-ink}`, type `{typography.button}`, padding 10px 18px, rounded `{rounded.md}`.
-- Pressed state lives in `button-primary-pressed`.
+## Layout and responsiveness
 
-**`button-secondary`** — Charcoal rounded-rect. Secondary CTA, "Read docs" / "Talk to sales".
-- Background `{colors.surface-2}`, text `{colors.ink}`, type `{typography.button}`, rounded `{rounded.md}`, padding 10px 18px.
+| Width | Layout |
+|---|---|
+| ≥ 1024 px | Sidebar + top bar + content |
+| < 1024 px (tablet) | The sidebar becomes a menu; multi-column grids fold |
+| ≤ 640 px (phone) | One column, tables scroll sideways, `--page-pad-x` 14 px |
 
-**`button-tertiary`** — Bare ghost button on canvas with text-only treatment.
-- Background `{colors.canvas}`, text `{colors.ink}`, type `{typography.button}`, rounded `{rounded.md}`, padding 10px 18px.
+Media queries cannot read custom properties, so the two breakpoints are written out in each module.
 
-**`button-product-terraform`** — Terraform-tinted CTA on Terraform pages.
-- Background `{colors.product-terraform}`, text `{colors.ink}`, type `{typography.button}`, rounded `{rounded.md}`, padding 10px 18px.
+## Motion
 
-**`button-product-vault`** — Vault-yellow CTA.
-- Background `{colors.product-vault}`, text `{colors.inverse-ink}` (yellow needs dark text), type `{typography.button}`, rounded `{rounded.md}`, padding 10px 18px.
+Short and functional: 0.12 s colour transitions on buttons, `mq-fade` and `mq-slidein` for dialogs
+and drawers, `mq-pulse` for live indicators, `mq-spin` for spinners. Anything that moves more than a
+colour respects `prefers-reduced-motion: reduce`.
 
-**`button-product-waypoint`** — Waypoint-cyan CTA.
-- Background `{colors.product-waypoint}`, text `{colors.inverse-ink}`, type `{typography.button}`, rounded `{rounded.md}`, padding 10px 18px.
+## Accessibility
 
-(Vagrant blue, Nomad green, Consul red, Boundary coral follow the same pattern with their respective `{colors.product-*}` token.)
+- Keyboard focus is always visible: `:focus-visible` draws a 2 px `--mq-fb-blue` outline, offset 2 px;
+  a mouse click draws none. Fields show focus with their border.
+- A skip link is the first Tab stop and jumps past the sidebar and top bar.
+- Status is never colour alone: every status has a label or an icon with a name.
+- Icon-only buttons have an accessible name; `.sr-only` hides text for screen readers only.
+- `jsx-a11y` lint rules are errors in CI.
 
-### Cards & Containers
+## Code conventions
 
-**`product-card`** — Default product showcase card — surface-1 charcoal.
-- Background `{colors.surface-1}`, text `{colors.ink}`, type `{typography.body}`, rounded `{rounded.lg}`, padding 24px.
+- One CSS module per component (`X.module.css`, imported as `css`). Global rules in `index.css` are
+  wrapped in `:where()` so module classes always win. `index.css` is imported first in `main.tsx`.
+- Use the semantic tokens (`--surface`, `--text-2`, `--err-text`…) in components; the `--mq-*`
+  palette only where no semantic token fits.
+- No inline `style` attributes (the CSP forbids them); compute classes instead.
 
-**`product-card-terraform`** — Product card with Terraform purple ground (used as identity surface, not modal elevation).
-- Background `{colors.product-terraform}`, text `{colors.ink}`, type `{typography.body}`, rounded `{rounded.lg}`, padding 24px.
+## Where else the system is used
 
-**`product-card-vault`** — Vault-yellow ground.
-- Background `{colors.product-vault}`, text `{colors.inverse-ink}`, otherwise identical structure.
+- **README banner** (`metriquee-self-hosted/docs/banner.svg`): same palette and font stack.
+- **New marketing site** (not built yet): takes the tokens from this file (site requirement S7 of the
+  fix plan). The HTML mockups in this folder (`Metriquee Site.dc.html` and its parts) predate this
+  file and do **not** follow it; see below.
 
-**`product-card-waypoint`** — Waypoint-cyan ground.
-- Background `{colors.product-waypoint}`, text `{colors.inverse-ink}`, otherwise identical structure.
+## Brand provenance (open questions)
 
-(Other product variants follow the same shape with their respective product token.)
+The dashboard's values were not invented from scratch, and some still carry another company's names.
+They are documented here as they are; changing them is a decision for the project owner.
 
-**`feature-card`** — Generic feature highlight on surface-1.
-- Background `{colors.surface-1}`, text `{colors.ink}`, type `{typography.body}`, rounded `{rounded.lg}`, padding 24px.
-
-**`pricing-card`** — Pricing tier on `/en/pricing`.
-- Background `{colors.surface-1}`, text `{colors.ink}`, type `{typography.body}`, rounded `{rounded.lg}`, padding 32px.
-
-**`pricing-card-featured`** — Recommended tier (visually emphasized via surface lift).
-- Background `{colors.surface-2}`, otherwise identical structure.
-
-**`resource-card`** — PDF / whitepaper / guide tile in the resources directory.
-- Background `{colors.surface-1}`, text `{colors.ink}`, type `{typography.body-sm}`, rounded `{rounded.lg}`, padding 16px.
-
-### Inputs & Forms
-
-**`text-input`** + **`text-input-focused`** — Form fields on pricing seat-count and contact forms.
-- Background `{colors.surface-1}`, text `{colors.ink}`, type `{typography.body}`, rounded `{rounded.md}`, padding 10px 14px.
-- Focused state retains the same surface; the focus ring is a 1px `{colors.accent-blue}` outline.
-
-### Pills & Chips
-
-**`product-pill`** — Small product-name chip used above hero headlines and on resource cards to label which product a piece of content belongs to.
-- Background `{colors.surface-1}`, text `{colors.ink-muted}`, type `{typography.caption}`, rounded `{rounded.pill}`, padding 4px 10px.
-
-### Comparison Table
-
-**`comparison-row`** — Single row inside the pricing comparison table.
-- Background `{colors.canvas}`, text `{colors.ink-muted}`, type `{typography.body-sm}`. Row separator is `{colors.hairline-soft}`.
-
-### CTA Banner
-
-**`cta-banner`** — Large rounded panel used at the bottom of long-form pages with a closing CTA.
-- Background `{colors.surface-1}`, text `{colors.ink}`, type `{typography.subhead}`, rounded `{rounded.xxl}`, padding 48px.
-
-### Navigation
-
-**`top-nav`** — Sticky black bar with HashiCorp logomark left, primary nav links centered, and a `button-primary` ("Sign up") + `button-secondary` ("Sign in") pair right.
-- Background `{colors.canvas}`, text `{colors.ink}`, type `{typography.body-sm}`, height 64px.
-- Mobile: collapses primary links into a hamburger; the primary CTA remains visible.
-
-### Footer
-
-**`footer`** — Dense link grid on `{colors.canvas}` with the wordmark at left and 5–6 columns of caption-sized links.
-- Background `{colors.canvas}`, text `{colors.ink-muted}`, type `{typography.caption}`, padding 64px 32px.
-
-## Do's and Don'ts
-
-### Do
-
-- Reserve `{colors.canvas}` (black) and `{colors.surface-1}` (charcoal) as the system's two anchor surfaces. Every band of the page is one or the other.
-- When introducing a section about a specific HashiCorp product, use that product's `{colors.product-*}` token consistently — for the section pill, the CTA button, and (where appropriate) the showcase card background.
-- Use `{rounded.md}` 8px on CTA buttons; HashiCorp's brand reads as engineered, not consumer.
-- Pair tight display line-heights (1.17–1.21) with relaxed body line-heights (1.50–1.71). The contrast IS the brand voice.
-- Use the eyebrow typography (`{typography.eyebrow}`, uppercase, 0.6px tracking) above every meaningful section.
-- Use surface lift (canvas → surface-1 → surface-2) to express hierarchy on dark.
-- Reserve product-chromatic cards for product identity; keep generic feature cards on `{colors.surface-1}`.
-
-### Don't
-
-- Don't ship a light-mode marketing page. HashiCorp's marketing brand IS dark.
-- Don't introduce mid-tone gray text outside the documented `ink` / `ink-muted` / `ink-subtle` set.
-- Don't square off CTA corners — use `{rounded.md}` 8px, not 0px.
-- Don't use a product accent color for a CTA on a page that isn't about that product. Terraform purple on the Vault page is a brand violation.
-- Don't combine multiple product accents in the same viewport — the system says "this section is about THIS tool", and mixing accents breaks that signal.
-- Don't add drop shadows on dark; surface lift carries elevation.
-- Don't replace `hashicorpSans` with a display-only sans for headlines and a different family for body. The brand is held together by one family across the full hierarchy.
-
-## Responsive Behavior
-
-### Breakpoints
-
-| Name | Width | Key Changes |
-|---|---|---|
-| Desktop-XL | 1440px | Default desktop layout |
-| Desktop | 1280px | Pricing 3-up grid maintained |
-| Tablet | 1024px | Product card grid 3-up → 2-up |
-| Mobile-Lg | 768px | Pricing comparison becomes per-tier accordion; nav becomes hamburger |
-| Mobile | 480px | Single-column everything; display-xl scales 80px → ~36px |
-
-### Touch Targets
-
-- CTA buttons (`button-primary`, `button-secondary`) maintain ≥40px tap height across viewports.
-- Product pills are 24px tall on desktop and grow to 28px on touch viewports.
-- Form inputs hold ≥44px tap target on touch viewports.
-
-### Collapsing Strategy
-
-- **Nav**: horizontal nav with right-anchored CTAs collapses to a hamburger overlay below 768px. The primary CTA stays visible on the bar.
-- **Product card grid**: 3-up → 2-up at 1024px → 1-up below 768px.
-- **Pricing comparison table**: collapses into per-tier accordions below 768px to avoid horizontal scroll.
-- **Display type**: `{typography.display-xl}` 80px scales toward `{typography.display-md}` 40px on mobile while preserving the negative-tracking percentage.
-
-### Image Behavior
-
-- 3D product illustrations (cubes, safes, etc.) maintain aspect ratio and never crop; below 768px they shrink rather than reflow.
-- Customer logo marquee scales horizontally and may wrap to a second row at narrow widths.
-
-## Iteration Guide
-
-1. Focus on ONE component at a time and reference it by its `components:` token name.
-2. When introducing a new section, decide first whether it's a generic feature (surface-1) or a product-identity section (product-* color).
-3. Default body to `{typography.body}` at 500 weight; reach for `{typography.subhead}` only inside CTA banners and feature cards.
-4. Run `npx @google/design.md lint DESIGN.md` after edits.
-5. Add new product variants as separate component entries (`product-card-nomad`, `button-product-consul`, etc.).
-6. Treat the per-product palette as identity tokens, not decoration. If you reach for a product color outside its product context, the brand is drifting.
-7. Eyebrow type is mandatory above every section — skipping it makes sections read as floating.
-
-## Known Gaps
-
-- The exact product-color hex values come from the `--mds-color-*` CSS variable set extracted directly; they are HashiCorp's canonical brand spec.
-- Shadow tokens are not extensively documented because the dark surface system uses surface lift instead of shadow elevation.
-- Form-field error and validation styling is not visible on the inspected pages.
-- Dark mode is the only marketing mode — light-mode adaptation is not documented.
-- Product-card variants for Consul, Nomad, Vagrant, and Boundary follow the documented Terraform / Vault / Waypoint pattern but are referenced in prose only; if they need formal entries they can be added as `product-card-consul`, `product-card-nomad`, etc.
+1. **Dashboard: adapted from Meta's published design system.** The primary cobalt (`#0064e0`), the
+   focus blue (`#1876f2`, token `--mq-fb-blue`), the neutral ramp, the type scale and the pill buttons
+   come from it, and `--font-sans` names Meta's proprietary typeface "Optimistic VF" first (it is not
+   shipped; Montserrat renders). Comments in `index.css`, `fonts.css` and `banner.svg` refer to Meta.
+2. **Mockups in this folder: HashiCorp brand colours.** `Metriquee Site.dc.html` (and
+   `FeatureRow.dc.html`, `ScreenFrame.dc.html`) use HashiCorp's product colours one to one as
+   per-screen accents: Terraform purple `#7b42bc` (also the light-theme brand colour), Waypoint cyan
+   `#14c6cb`, Vagrant blue `#1868f2`, Boundary coral `#f24c53`, Nomad green `#00ca8e`, Vault yellow
+   `#ffcf25`, Consul red `#e62b1e`, plus HashiCorp's greys (`#656a76`, `#3b3d45`, `#15181e`) and
+   accent blue `#2b89ff`. The code comment says so ("HashiCorp-style identity tokens"). None of these
+   values is used in the dashboard or the current site.

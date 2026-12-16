@@ -9,8 +9,6 @@ is fixed.
 - Source of truth: [`front/src/index.css`](https://github.com/metriquee/metriquee-self-hosted/blob/main/front/src/index.css)
   (tokens, base, primitives), `front/src/fonts.css` (font files), `front/src/**/*.module.css` (components).
 - New code uses the tokens, never raw hex values or pixel sizes off the scales.
-- Open questions about where some values came from are listed at the end
-  ([Brand provenance](#brand-provenance-open-questions)).
 
 ## Principles
 
@@ -73,7 +71,7 @@ The semantic tokens are views onto a raw palette, also exposed for new code:
 | `--mq-primary` / `-deep` / `-soft` | `#0064e0` / `#0457cb` / `#0091ff` | `#2b82f0` / `#0064e0` / `#6cb2ff` |
 | `--mq-on-primary` | `#ffffff` | `#ffffff` |
 | `--mq-ink-button` / `--mq-on-ink-button` | `#000000` / `#ffffff` | `#ffffff` / `#0a1317` |
-| `--mq-fb-blue` (focus ring) | `#1876f2` | `#4a95f5` |
+| `--mq-focus` (focus ring, focused fields) | `#1876f2` | `#4a95f5` |
 | `--mq-canvas` | `#ffffff` | `#0a1317` |
 | `--mq-surface-soft` | `#f1f4f7` | `#1b262c` |
 | `--mq-ink-deep` / `--mq-ink` | `#0a1317` / `#1c1e21` | `#f5f8fa` / `#e4e9ee` |
@@ -85,11 +83,10 @@ The semantic tokens are views onto a raw palette, also exposed for new code:
 
 | Role | Family | Shipped files |
 |---|---|---|
-| Sans (everything) | `--font-sans`: `"Optimistic VF", "Montserrat", Helvetica, Arial, "Noto Sans", system-ui, sans-serif` | Montserrat (latin, latin-ext), self-hosted in `public/fonts/` |
+| Sans (everything) | `--font-sans`: `"Montserrat", Helvetica, Arial, "Noto Sans", system-ui, sans-serif` | Montserrat (latin, latin-ext), self-hosted in `public/fonts/` |
 | Mono (ids, paths, code, numbers in tables) | `--font-mono`: `"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | IBM Plex Mono 400, 600 |
 
-Montserrat is what renders: the first name in `--font-sans` is not shipped (see
-[Brand provenance](#brand-provenance-open-questions)). Fonts are self-hosted, never loaded from a CDN
+Fonts are self-hosted, never loaded from a CDN
 (the dashboard's Content Security Policy allows only its own origin). Headings set
 `font-feature-settings: "ss01", "ss02"` (`--ff-heading`), which has no effect with Montserrat.
 
@@ -150,7 +147,7 @@ The dashboard is mostly flat: a card is a surface with a 1 px `--border`, no sha
   `--mq-primary-deep`, disabled `--mq-disabled-text`. One per view.
 - **Ghost button** (`.btn-ghost`): accent-coloured bold text, no border or padding; for inline actions.
 - **Inputs**: `--surface` ground, 1 px `--border-2` border, radius `--r-lg`; on focus the border
-  becomes 2 px `--mq-fb-blue` (the border is the focus signal, no outline). Checkboxes and radios use `accent-color: var(--accent)`.
+  becomes 2 px `--mq-focus` (the border is the focus signal, no outline). Checkboxes and radios use `accent-color: var(--accent)`.
 - **Status badge**: `--{status}-soft` background, `--{status}-text` text, caption size.
 - **Skeleton** (`.mq-skel`): `--surface-2` → `--surface-3` shimmer, 1.3 s.
 - **Dialog**: one native `<dialog>` with a focus trap and Esc to close, `--shadow`, radius `--r-xl`.
@@ -177,7 +174,7 @@ colour respects `prefers-reduced-motion: reduce`.
 
 ## Accessibility
 
-- Keyboard focus is always visible: `:focus-visible` draws a 2 px `--mq-fb-blue` outline, offset 2 px;
+- Keyboard focus is always visible: `:focus-visible` draws a 2 px `--mq-focus` outline, offset 2 px;
   a mouse click draws none. Fields show focus with their border.
 - A skip link is the first Tab stop and jumps past the sidebar and top bar.
 - Status is never colour alone: every status has a label or an icon with a name.
@@ -196,22 +193,4 @@ colour respects `prefers-reduced-motion: reduce`.
 
 - **README banner** (`metriquee-self-hosted/docs/banner.svg`): same palette and font stack.
 - **New marketing site** (not built yet): takes the tokens from this file (site requirement S7 of the
-  fix plan). The HTML mockups in this folder (`Metriquee Site.dc.html` and its parts) predate this
-  file and do **not** follow it; see below.
-
-## Brand provenance (open questions)
-
-The dashboard's values were not invented from scratch, and some still carry another company's names.
-They are documented here as they are; changing them is a decision for the project owner.
-
-1. **Dashboard: adapted from Meta's published design system.** The primary cobalt (`#0064e0`), the
-   focus blue (`#1876f2`, token `--mq-fb-blue`), the neutral ramp, the type scale and the pill buttons
-   come from it, and `--font-sans` names Meta's proprietary typeface "Optimistic VF" first (it is not
-   shipped; Montserrat renders). Comments in `index.css`, `fonts.css` and `banner.svg` refer to Meta.
-2. **Mockups in this folder: HashiCorp brand colours.** `Metriquee Site.dc.html` (and
-   `FeatureRow.dc.html`, `ScreenFrame.dc.html`) use HashiCorp's product colours one to one as
-   per-screen accents: Terraform purple `#7b42bc` (also the light-theme brand colour), Waypoint cyan
-   `#14c6cb`, Vagrant blue `#1868f2`, Boundary coral `#f24c53`, Nomad green `#00ca8e`, Vault yellow
-   `#ffcf25`, Consul red `#e62b1e`, plus HashiCorp's greys (`#656a76`, `#3b3d45`, `#15181e`) and
-   accent blue `#2b89ff`. The code comment says so ("HashiCorp-style identity tokens"). None of these
-   values is used in the dashboard or the current site.
+  fix plan).

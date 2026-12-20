@@ -11,7 +11,7 @@ the submodules:
 | `SelfHosted/` | [metriquee-self-hosted](https://github.com/metriquee/metriquee-self-hosted) | The platform: ingest API, worker, query API, dashboard, installer | AGPL-3.0 |
 | `Packages/metriquee-netcore/` | [metriquee-netcore](https://github.com/metriquee/metriquee-netcore) | The ASP.NET Core SDK (`Metriquee.NetCore` on NuGet) | Apache-2.0 |
 | `Sample/` | [metriquee-sample](https://github.com/metriquee/metriquee-sample) | A .NET 10 sample API that uses the SDK, for trying and testing the stack | |
-| `Site/` | [metriquee-site](https://github.com/metriquee/metriquee-site) | The old marketing site (to be replaced) | |
+| `Site/` | [metriquee-site](https://github.com/metriquee/metriquee-site) | The marketing site: empty for now, to be written again | |
 | `DESIGN.md` | this repository | [Design system](DESIGN.md) of the dashboard and the new site | |
 
 ## Clone

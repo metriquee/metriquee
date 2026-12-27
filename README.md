@@ -11,8 +11,8 @@ the submodules:
 | `SelfHosted/` | [metriquee-self-hosted](https://github.com/metriquee/metriquee-self-hosted) | The platform: ingest API, worker, query API, dashboard, installer | AGPL-3.0 |
 | `Packages/metriquee-netcore/` | [metriquee-netcore](https://github.com/metriquee/metriquee-netcore) | The ASP.NET Core SDK (`Metriquee.NetCore` on NuGet) | Apache-2.0 |
 | `Sample/` | [metriquee-sample](https://github.com/metriquee/metriquee-sample) | A .NET 10 sample API that uses the SDK, for trying and testing the stack | |
-| `Site/` | [metriquee-site](https://github.com/metriquee/metriquee-site) | The marketing site: empty for now, to be written again | |
-| `DESIGN.md` | this repository | [Design system](DESIGN.md) of the dashboard and the new site | |
+| `Site/` | [metriquee-site](https://github.com/metriquee/metriquee-site) | The website: landing page and documentation | |
+| `DESIGN.md` | this repository | [Design system](DESIGN.md) of the dashboard and the new site | Apache-2.0 |
 
 ## Clone
 
@@ -46,3 +46,8 @@ repository); pull requests go to that repository, not to this one.
   and the [Production guide](https://github.com/metriquee/metriquee-self-hosted/blob/main/instructions/05-deployment.md).
 - Instrument an ASP.NET Core app: [SDK README](https://github.com/metriquee/metriquee-netcore#readme).
 - Try it end to end: [sample API](https://github.com/metriquee/metriquee-sample#readme).
+
+## License
+
+The files of this repository are licensed under [Apache-2.0](LICENSE). Each submodule has its own license,
+see its repository.

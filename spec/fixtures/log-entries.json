@@ -1,0 +1,10 @@
+{
+  "about": "A log entry built from a message template and its properties. A long text is `{ \"repeat\": [text, times] }`, optionally followed by `suffix`. `expected` lists only the fields to compare.",
+  "cases": [
+    { "name": "plain", "input": { "template": "Order {OrderId} placed", "properties": { "OrderId": 42 } }, "expected": { "message": "Order 42 placed", "properties": { "OrderId": "42" } } },
+    { "name": "a sensitive property is masked in the message too", "input": { "template": "Login {User} with {Password}", "properties": { "User": "dev", "Password": "hunter2" } }, "expected": { "message": "Login dev with ***", "properties": { "User": "dev", "Password": "***" } } },
+    { "name": "long property", "input": { "template": "x", "properties": { "Note": { "repeat": ["a", 2000] } } }, "expected": { "message": "x", "properties": { "Note": { "repeat": ["a", 1024], "suffix": "… [cut]" } } } },
+    { "name": "long message", "input": { "template": { "repeat": ["a", 9000] }, "properties": {} }, "expected": { "message": { "repeat": ["a", 8192], "suffix": "… [cut]" } } },
+    { "name": "at most 40 properties", "input": { "template": "x", "propertyCount": 60 }, "expected": { "propertyCount": 40 } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "about": "Headers as they are sent in an HTTP event. `input` is the header map of the request; a masked header has the single value `***`. Compare names without regard to case.",
+  "cases": [
+    { "name": "plain headers stay", "input": { "accept": ["*/*"], "x-forwarded-for": ["10.0.0.1", "10.0.0.2"] }, "expected": { "accept": ["*/*"], "x-forwarded-for": ["10.0.0.1", "10.0.0.2"] } },
+    { "name": "fixed list", "input": { "authorization": ["Bearer abc"], "cookie": ["a=1"], "x-api-key": ["k"], "proxy-authorization": ["Basic abc"], "set-cookie": ["a=1", "b=2"] }, "expected": { "authorization": ["***"], "cookie": ["***"], "x-api-key": ["***"], "proxy-authorization": ["***"], "set-cookie": ["***"] } },
+    { "name": "a name that is sensitive", "input": { "x-auth-token": ["abc"], "x-session": ["1"] }, "expected": { "x-auth-token": ["***"], "x-session": ["1"] } },
+    { "name": "referer", "input": { "referer": ["https://app.example.com/login?next=%2F&access_token=abc"] }, "expected": { "referer": ["https://app.example.com/login?next=%2F&access_token=***"] } }
+  ]
+}

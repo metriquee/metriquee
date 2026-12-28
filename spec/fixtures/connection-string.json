@@ -1,0 +1,13 @@
+{
+  "about": "`expected` is the ingest address and key, `disabled` for an SDK that collects and sends nothing, or `invalid` when the app must stop at startup with a clear error.",
+  "cases": [
+    { "name": "host and port", "input": "http://my-key@localhost:8080", "expected": { "baseUrl": "http://localhost:8080", "key": "my-key" } },
+    { "name": "path and trailing slash", "input": "https://my-key@metriquee.example.com/ingest/", "expected": { "baseUrl": "https://metriquee.example.com/ingest", "key": "my-key" } },
+    { "name": "encoded key", "input": "https://a%2Fb%40c@metriquee.example.com", "expected": { "baseUrl": "https://metriquee.example.com", "key": "a/b@c" } },
+    { "name": "empty", "input": "", "expected": "disabled" },
+    { "name": "blank", "input": "  ", "expected": "disabled" },
+    { "name": "missing", "input": null, "expected": "disabled" },
+    { "name": "no key", "input": "https://metriquee.example.com", "expected": "invalid" },
+    { "name": "not a url", "input": "my-key", "expected": "invalid" }
+  ]
+}

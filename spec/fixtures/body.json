@@ -1,0 +1,18 @@
+{
+  "about": "Text and status of a captured body. `input.body` is the body text, or `input.bodyRepeat` = [text, times]; `input.totalBytes` is the real size when it is not the size of the text. `options.maxBodyBytes` defaults to 32768. `expected.text` is compared as text, `expected.json` as parsed JSON (serialisers escape differently), `expected.contains` as a list of parts of the text; `expected.textRepeat` = [text, times].",
+  "cases": [
+    { "name": "json at any depth", "input": { "contentType": "application/json", "body": "{\"user\":\"dev\",\"password\":\"hunter2\",\"card\":{\"cardNumber\":\"4111\",\"cvv\":123},\"items\":[{\"token\":\"t\",\"qty\":2},null]}" }, "expected": { "json": { "user": "dev", "password": "***", "card": { "cardNumber": "***", "cvv": "***" }, "items": [{ "token": "***", "qty": 2 }, null] }, "status": "full" } },
+    { "name": "a sensitive name hides the whole object", "input": { "contentType": "application/json", "body": "{\"secret\":{\"a\":1},\"b\":true}" }, "expected": { "json": { "secret": "***", "b": true }, "status": "full" } },
+    { "name": "json with another content type is still masked", "input": { "contentType": "text/plain", "body": "{\"password\":\"hunter2\"}" }, "expected": { "json": { "password": "***" }, "status": "full" } },
+    { "name": "+json type", "input": { "contentType": "application/problem+json; charset=utf-8", "body": "{\"title\":\"x\",\"token\":\"t\"}" }, "expected": { "json": { "title": "x", "token": "***" }, "status": "full" } },
+    { "name": "large numbers keep their digits", "input": { "contentType": "application/json", "body": "{\"id\":12345678901234567890,\"price\":1.10}" }, "expected": { "contains": ["12345678901234567890", "1.10"], "status": "full" } },
+    { "name": "malformed json", "input": { "contentType": "application/json", "body": "{\"password\":\"hunter2\"" }, "expected": { "text": "[body omitted: could not be masked]", "status": "unmaskable" } },
+    { "name": "form", "input": { "contentType": "application/x-www-form-urlencoded", "body": "user=dev%40example.com&Password=s%3Dcret&remember=1" }, "expected": { "text": "user=dev%40example.com&Password=***&remember=1", "status": "full" } },
+    { "name": "plain text", "input": { "contentType": "text/plain", "body": "hello" }, "expected": { "text": "hello", "status": "full" } },
+    { "name": "cut between characters", "input": { "contentType": "text/plain", "bodyRepeat": ["ə", 100] }, "options": { "maxBodyBytes": 64 }, "expected": { "textRepeat": ["ə", 32], "status": "truncated" } },
+    { "name": "not cut inside a character", "input": { "contentType": "text/plain", "bodyRepeat": ["ə", 100] }, "options": { "maxBodyBytes": 65 }, "expected": { "textRepeat": ["ə", 32], "status": "truncated" } },
+    { "name": "exactly the limit", "input": { "contentType": "text/plain", "bodyRepeat": ["a", 64] }, "options": { "maxBodyBytes": 64 }, "expected": { "textRepeat": ["a", 64], "status": "full" } },
+    { "name": "known size over the read limit", "input": { "contentType": "application/json", "body": "{", "totalBytes": 3145728 }, "expected": { "text": "[body omitted: 3 MB]", "status": "too_large" } },
+    { "name": "empty", "input": { "contentType": "application/json", "body": "" }, "expected": { "text": null, "status": null } }
+  ]
+}

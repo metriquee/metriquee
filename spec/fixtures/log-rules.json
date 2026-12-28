@@ -1,0 +1,15 @@
+{
+  "about": "Which log entries are sent under a set of level rules. `input.rules` has the shape of `logLevels` in GET /api/logs/config, null means the built-in defaults; `expected` is true when an entry of `category` and `level` is sent.",
+  "cases": [
+    { "name": "default is Information", "input": { "rules": null, "category": "Orders", "level": "Information" }, "expected": true },
+    { "name": "default drops Debug", "input": { "rules": null, "category": "Orders", "level": "Debug" }, "expected": false },
+    { "name": "empty rule sets the floor", "input": { "rules": [{ "category": "", "level": "Warning" }], "category": "Orders", "level": "Information" }, "expected": false },
+    { "name": "prefix wins over the empty rule", "input": { "rules": [{ "category": "", "level": "Warning" }, { "category": "Orders", "level": "Debug" }], "category": "Orders.Api", "level": "Debug" }, "expected": true },
+    { "name": "longest prefix wins", "input": { "rules": [{ "category": "Orders", "level": "Debug" }, { "category": "Orders.Noisy", "level": "Error" }], "category": "Orders.Noisy.Worker", "level": "Warning" }, "expected": false },
+    { "name": "whole words only", "input": { "rules": [{ "category": "Orders", "level": "Error" }], "category": "OrdersArchive", "level": "Information" }, "expected": true },
+    { "name": "trailing star", "input": { "rules": [{ "category": "Orders.*", "level": "Error" }], "category": "Orders.Api", "level": "Warning" }, "expected": false },
+    { "name": "the last rule for a category wins", "input": { "rules": [{ "category": "Orders", "level": "Error" }, { "category": "Orders", "level": "Debug" }], "category": "Orders", "level": "Debug" }, "expected": true },
+    { "name": "None turns a category off", "input": { "rules": [{ "category": "Orders", "level": "None" }], "category": "Orders", "level": "Critical" }, "expected": false },
+    { "name": "unknown levels are ignored", "input": { "rules": [{ "category": "Orders", "level": "Loud" }], "category": "Orders", "level": "Information" }, "expected": true }
+  ]
+}

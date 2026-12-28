@@ -1,0 +1,26 @@
+{
+  "about": "Route templates as they are sent. `input.syntax` is how the framework writes its routes: `brace` (ASP.NET Core), `colon` (Express, Fastify, Rails), `bracket` (Next.js). An SDK runs the cases of the syntaxes it meets.",
+  "cases": [
+    { "name": "constraint is dropped", "input": { "syntax": "brace", "route": "api/orders/{id:int}" }, "expected": "/api/orders/{id}" },
+    { "name": "catch-all", "input": { "syntax": "brace", "route": "/files/{**path}" }, "expected": "/files/{**path}" },
+    { "name": "default and optional", "input": { "syntax": "brace", "route": "/users/{name=me}/items/{page?}" }, "expected": "/users/{name}/items/{page}" },
+    { "name": "trailing slash", "input": { "syntax": "brace", "route": "/api/orders/" }, "expected": "/api/orders" },
+    { "name": "root", "input": { "syntax": "brace", "route": "/" }, "expected": "/" },
+    { "name": "empty", "input": { "syntax": "brace", "route": "" }, "expected": null },
+    { "name": "missing", "input": { "syntax": "brace", "route": null }, "expected": null },
+    { "name": "colon", "input": { "syntax": "colon", "route": "/api/orders/:id" }, "expected": "/api/orders/{id}" },
+    { "name": "colon with a pattern", "input": { "syntax": "colon", "route": "/api/orders/:id(\\d+)/items/:itemId" }, "expected": "/api/orders/{id}/items/{itemId}" },
+    { "name": "colon with a nested pattern", "input": { "syntax": "colon", "route": "/at/:hour(^\\d{2}(?:am|pm))h" }, "expected": "/at/{hour}h" },
+    { "name": "colon optional", "input": { "syntax": "colon", "route": "/users/:id?" }, "expected": "/users/{id}" },
+    { "name": "optional group", "input": { "syntax": "colon", "route": "/users{/:id}" }, "expected": "/users/{id}" },
+    { "name": "two parameters in one segment", "input": { "syntax": "colon", "route": "/near/:lat-:lng" }, "expected": "/near/{lat}-{lng}" },
+    { "name": "named wildcard", "input": { "syntax": "colon", "route": "/files/*path" }, "expected": "/files/{*path}" },
+    { "name": "bare wildcard", "input": { "syntax": "colon", "route": "/files/*" }, "expected": "/files/*" },
+    { "name": "colon trailing slash", "input": { "syntax": "colon", "route": "/api/orders/" }, "expected": "/api/orders" },
+    { "name": "colon root", "input": { "syntax": "colon", "route": "/" }, "expected": "/" },
+    { "name": "colon empty", "input": { "syntax": "colon", "route": "" }, "expected": null },
+    { "name": "bracket", "input": { "syntax": "bracket", "route": "/blog/[slug]" }, "expected": "/blog/{slug}" },
+    { "name": "bracket catch-all", "input": { "syntax": "bracket", "route": "/docs/[...path]" }, "expected": "/docs/{*path}" },
+    { "name": "bracket optional catch-all", "input": { "syntax": "bracket", "route": "/docs/[[...path]]" }, "expected": "/docs/{*path}" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "about": "Whether a field, header, query parameter or log property name is sensitive. `input` is the name; `options.maskedFields` replaces the default list of names when given; `expected` is true when the value must be masked.",
+  "cases": [
+    { "name": "exact", "input": "password", "expected": true },
+    { "name": "case does not matter", "input": "Password", "expected": true },
+    { "name": "long entry inside a snake_case name", "input": "user_password", "expected": true },
+    { "name": "long entry inside a camelCase name", "input": "newPassword", "expected": true },
+    { "name": "camelCase token", "input": "accessToken", "expected": true },
+    { "name": "kebab-case token", "input": "access-token", "expected": true },
+    { "name": "header style", "input": "X-Auth-Token", "expected": true },
+    { "name": "entry written without separators matches snake_case", "input": "client_secret", "expected": true },
+    { "name": "PascalCase", "input": "ApiKey", "expected": true },
+    { "name": "acronym then word", "input": "APIKey", "expected": true },
+    { "name": "camelCase card number", "input": "cardNumber", "expected": true },
+    { "name": "short entry as a whole word", "input": "userPin", "expected": true },
+    { "name": "short entry alone", "input": "pin", "expected": true },
+    { "name": "short entry in capitals", "input": "CVV", "expected": true },
+    { "name": "short entry in snake_case", "input": "card_pin", "expected": true },
+    { "name": "PascalCase connection string", "input": "ConnectionString", "expected": true },
+    { "name": "short entry inside a word", "input": "shipping", "expected": false },
+    { "name": "short entry inside another word", "input": "mapping", "expected": false },
+    { "name": "username", "input": "username", "expected": false },
+    { "name": "email", "input": "email", "expected": false },
+    { "name": "description", "input": "description", "expected": false },
+    { "name": "session", "input": "session", "expected": false },
+    { "name": "empty", "input": "", "expected": false },
+    { "name": "separators only", "input": "--", "expected": false },
+    { "name": "an entry left out of the list", "input": "pin", "options": { "maskedFields": ["password"] }, "expected": false },
+    { "name": "an added entry", "input": "national_id", "options": { "maskedFields": ["nationalId"] }, "expected": true }
+  ]
+}

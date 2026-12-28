@@ -1,0 +1,8 @@
+{
+  "about": "The summary sent for a multipart/form-data request. `input.parts` are sent with boundary `b0`; `name` alone is a field, `filename` makes it a file; `size` is the length of its content (all `x`). `input.contentLength` says whether the request has a Content-Length; `{total}` in `expected.lines` is then the formatted size of the whole body.",
+  "cases": [
+    { "name": "fields and files", "input": { "contentLength": true, "parts": [{ "name": "password", "size": 7 }, { "name": "avatar", "filename": "me.png", "contentType": "image/png", "size": 2048 }] }, "expected": { "lines": ["[multipart/form-data, {total}]", "name=\"password\" = ***", "name=\"avatar\"; filename=\"me.png\"; content-type=image/png; size=2 KB"], "status": "full" } },
+    { "name": "file without a content type", "input": { "contentLength": true, "parts": [{ "name": "doc", "filename": "a.txt", "size": 10 }] }, "expected": { "lines": ["[multipart/form-data, {total}]", "name=\"doc\"; filename=\"a.txt\"; content-type=unknown; size=10 B"], "status": "full" } },
+    { "name": "unknown total size", "input": { "contentLength": false, "parts": [{ "name": "note", "size": 3 }] }, "expected": { "lines": ["[multipart/form-data]", "name=\"note\" = ***"], "status": "full" } }
+  ]
+}

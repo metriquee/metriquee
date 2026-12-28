@@ -1,0 +1,12 @@
+{
+  "about": "Sensitive query parameters of a URL (the Referer header) and sensitive pairs of a form body. `input.url` or `input.form` is masked with the default names; everything else in the text stays exactly as it was, encoding included.",
+  "cases": [
+    { "name": "url with a fragment", "input": { "url": "https://app.example.com/reset?token=abc123&page=2&api_key=k#top" }, "expected": "https://app.example.com/reset?token=***&page=2&api_key=***#top" },
+    { "name": "other values keep their encoding", "input": { "url": "https://app.example.com/login?next=%2F&access_token=abc" }, "expected": "https://app.example.com/login?next=%2F&access_token=***" },
+    { "name": "url without a query", "input": { "url": "https://app.example.com/token/abc" }, "expected": "https://app.example.com/token/abc" },
+    { "name": "empty query", "input": { "url": "https://app.example.com/login?" }, "expected": "https://app.example.com/login?" },
+    { "name": "encoded name", "input": { "url": "/x?pass%77ord=1&a=b" }, "expected": "/x?pass%77ord=***&a=b" },
+    { "name": "name without a value", "input": { "url": "/x?token&a=b" }, "expected": "/x?token=***&a=b" },
+    { "name": "form", "input": { "form": "user=dev%40example.com&Password=s%3Dcret&remember=1" }, "expected": "user=dev%40example.com&Password=***&remember=1" }
+  ]
+}

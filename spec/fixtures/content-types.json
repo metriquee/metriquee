@@ -1,0 +1,20 @@
+{
+  "about": "Which content types are captured with the default list, and the marker sent for the ones that are not. `size` is the body size in bytes, null when unknown. `marker` is null when the body is captured.",
+  "cases": [
+    { "name": "json", "input": { "contentType": "application/json", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "json with a charset", "input": { "contentType": "application/json; charset=utf-8", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "problem json", "input": { "contentType": "application/problem+json", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "plain text", "input": { "contentType": "text/plain", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "case does not matter", "input": { "contentType": "TEXT/HTML", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "xml", "input": { "contentType": "application/xml", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "atom xml", "input": { "contentType": "application/atom+xml", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "form", "input": { "contentType": "application/x-www-form-urlencoded", "size": 10 }, "expected": { "captured": true, "marker": null } },
+    { "name": "pdf", "input": { "contentType": "application/pdf", "size": 2048 }, "expected": { "captured": false, "marker": "[binary: application/pdf, 2 KB]" } },
+    { "name": "png", "input": { "contentType": "image/png", "size": 512 }, "expected": { "captured": false, "marker": "[binary: image/png, 512 B]" } },
+    { "name": "one decimal", "input": { "contentType": "application/octet-stream", "size": 2970 }, "expected": { "captured": false, "marker": "[binary: application/octet-stream, 2.9 KB]" } },
+    { "name": "megabytes", "input": { "contentType": "Application/Zip; x=1", "size": 1572864 }, "expected": { "captured": false, "marker": "[binary: application/zip, 1.5 MB]" } },
+    { "name": "unknown size", "input": { "contentType": "image/png", "size": null }, "expected": { "captured": false, "marker": "[binary: image/png]" } },
+    { "name": "no content type", "input": { "contentType": null, "size": 10 }, "expected": { "captured": false, "marker": "[binary: unknown, 10 B]" } },
+    { "name": "empty content type", "input": { "contentType": "", "size": 10 }, "expected": { "captured": false, "marker": "[binary: unknown, 10 B]" } }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "about": "Limits of the user and the tags put on a request's events. `input.tags` is a list of [key, value] set in this order; `input.tagCount` sets that many tags named t1, t2, ... instead. `{ \"repeat\": [text, times] }` stands for a long text.",
+  "cases": [
+    { "name": "keys are trimmed, blank keys dropped", "input": { "tags": [[" tenant ", "acme"], ["  ", "x"]] }, "expected": { "tags": { "tenant": "acme" } } },
+    { "name": "the last value wins", "input": { "tags": [["tenant", "a"], ["tenant", "b"]] }, "expected": { "tags": { "tenant": "b" } } },
+    { "name": "null removes a tag", "input": { "tags": [["tenant", "a"], ["plan", "pro"], ["tenant", null]] }, "expected": { "tags": { "plan": "pro" } } },
+    { "name": "no tags", "input": { "tags": [] }, "expected": { "tags": null } },
+    { "name": "long values are cut", "input": { "tags": [["note", { "repeat": ["x", 300] }]] }, "expected": { "tags": { "note": { "repeat": ["x", 200] } } } },
+    { "name": "long keys are dropped", "input": { "tags": [[{ "repeat": ["k", 65] }, "v"], ["ok", "v"]] }, "expected": { "tags": { "ok": "v" } } },
+    { "name": "at most 50 tags", "input": { "tagCount": 60 }, "expected": { "tagCount": 50 } },
+    { "name": "user fields are trimmed", "input": { "user": { "id": " 42 ", "email": "", "name": "Dev" } }, "expected": { "user": { "id": "42", "email": null, "name": "Dev" } } },
+    { "name": "user fields are cut", "input": { "user": { "id": { "repeat": ["9", 250] } } }, "expected": { "user": { "id": { "repeat": ["9", 200] }, "email": null, "name": null } } },
+    { "name": "a blank user is no user", "input": { "user": { "id": " " } }, "expected": { "user": null } }
+  ]
+}

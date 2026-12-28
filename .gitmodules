@@ -11,6 +11,14 @@
 	url = https://github.com/metriquee/metriquee-site.git
 	branch = main
 [submodule "Sample"]
-	path = Sample
+	path = Samples/netcore
 	url = https://github.com/metriquee/metriquee-sample.git
+	branch = main
+[submodule "Packages/metriquee-node"]
+	path = Packages/metriquee-node
+	url = https://github.com/metriquee/metriquee-node.git
+	branch = main
+[submodule "Samples/node"]
+	path = Samples/node
+	url = https://github.com/metriquee/metriquee-sample-node.git
 	branch = main
